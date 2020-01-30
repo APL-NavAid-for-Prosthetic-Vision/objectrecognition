@@ -1,6 +1,6 @@
 from setuptools import setup
 
-package_name = 'objectDetector'
+package_name = 'objectRecognition'
 
 setup(
     name=package_name,
@@ -20,7 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'relay = objectDetector.objectDetectorRelay:main',
+            'relay = objectRecognition.objectRecognitionRelay:main',
         ],
     },
 )

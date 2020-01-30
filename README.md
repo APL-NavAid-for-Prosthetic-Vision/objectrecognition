@@ -16,18 +16,18 @@ colcon build
 . install/setup.bash
 ```
 
-## Running the slamObjectDetector_localCamera node
+## Running the recognition node (local)
 
 This node tries to directly access a local camera device and process the video feed. Resulting detections, in the form of annotated images and a JSON string, are published.
 
 ```
-rosrun objectrecognition slamObjectDetector_localCamera.py
+ros2 run ObjectRecognition recognition_local
 ```
 
-## Running the objectDetectorRelay node
+## Running the relay node
 
 This node receives detection information in JSON form over TCP and publishes it.
 
 ```
-rosrun objectrecognition objectDetectorRelay.py
+ros2 run ObjectRecognition relay
 ```

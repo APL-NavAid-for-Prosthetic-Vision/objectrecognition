@@ -21,10 +21,10 @@ from rclpy.node import Node
 from std_msgs.msg import String
 
 
-class DetectorRelay(Node):
+class RecognitionRelay(Node):
 
     def __init__(self):
-        super().__init__('objectDetectorRelay', namespace='objectDetector')
+        super().__init__('objectRecognitionRelay', namespace='objectRecognition')
         
         self.publisher_ = self.create_publisher(String, 'detections', 10)
         
@@ -72,13 +72,13 @@ class DetectorRelay(Node):
 def main(args=None):
     rclpy.init(args=args)
 
-    detector_relay = DetectorRelay()
-    detector_relay.run()
+    recognition_relay = RecognitionRelay()
+    recognition_relay.run()
 
     # Destroy the node explicitly
     # (optional - otherwise it will be done automatically
     # when the garbage collector destroys the node object)
-    detector_relay.destroy_node()
+    recognition_relay.destroy_node()
     rclpy.shutdown()
 
 
