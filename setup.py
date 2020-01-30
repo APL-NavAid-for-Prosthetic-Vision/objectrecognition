@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'relay = objectRecognition.objectRecognitionRelay:main',
+            'recognition_local = objectRecognition.objectRecognitionLocal:main',
         ],
     },
 )
