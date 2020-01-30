@@ -36,7 +36,7 @@ message(STATUS "PYTHON_INCLUDE_DIRS = ${PYTHON_INCLUDE_DIRS}")
 message(STATUS "Boost_LIBRARIES = ${Boost_LIBRARIES}")
 
 ENABLE_TESTING()
-INCLUDE_DIRECTORIES(${Boost_INCLUDE_DIRS} ${PYTHON_INCLUDE_DIRS} ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES} ${SDL_INCLUDE_DIRECTORIES} ${CMAKE_SOURCE_DIR}/matlabObjectRecognition)
+INCLUDE_DIRECTORIES(${Boost_INCLUDE_DIRS} ${PYTHON_INCLUDE_DIRS} ${CMAKE_CUDA_TOOLKIT_INCLUDE_DIRECTORIES} ${SDL_INCLUDE_DIRECTORIES} ${CMAKE_SOURCE_DIR}/codegen/lib/matlabObjectRecognition)
 
 set(CMAKE_CUDA_HOST_LINK_LAUNCHER "nvcc")
 set(CMAKE_SHARED_LIBRARY_CUDA_FLAGS "-Xcompiler -fPIC")
@@ -49,6 +49,6 @@ set(CMAKE_SHARED_LIBRARY_CUDA_FLAGS "-Xcompiler -fPIC")
 #endforeach()
 
 PYTHON_ADD_MODULE(matlabObjectRecognition matlabObjectRecognition.cu)
-set(matlabObjectRecognition_LIBRARIES ${CMAKE_SOURCE_DIR}/matlabObjectRecognition/matlabObjectRecognition.a ${Boost_LIBRARIES} ${PYTHON_LIBRARIES} ${SDL_LIBRARY} -lcudnn -lcublas)
+set(matlabObjectRecognition_LIBRARIES ${CMAKE_SOURCE_DIR}/codegen/lib/matlabObjectRecognition/matlabObjectRecognition.a ${Boost_LIBRARIES} ${PYTHON_LIBRARIES} ${SDL_LIBRARY} -lcudnn -lcublas)
 TARGET_LINK_LIBRARIES(matlabObjectRecognition ${matlabObjectRecognition_LIBRARIES})
 #FILE(COPY matlabObjectRecognition.py DESTINATION .)
