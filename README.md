@@ -21,7 +21,7 @@ colcon build
 This node tries to directly access a local camera device and process the video feed. Resulting detections, in the form of annotated images and a JSON string, are published.
 
 ```
-ros2 run ObjectRecognition recognition_local
+ros2 run objectrecognition recognition_local
 ```
 
 ## Running the relay node
@@ -29,5 +29,5 @@ ros2 run ObjectRecognition recognition_local
 This node receives detection information in JSON form over TCP and publishes it.
 
 ```
-ros2 run ObjectRecognition relay
+ros2 run objectrecognition relay
 ```
