@@ -10,7 +10,7 @@ from std_msgs.msg import String
 class RecognitionRelay(Node):
 
     def __init__(self):
-        super().__init__('objectRecognitionRelay', namespace='objectRecognition')
+        super().__init__('objectrecognition_relay', namespace='objectrecognition')
         
         self.publisher_ = self.create_publisher(String, 'detections', 10)
         

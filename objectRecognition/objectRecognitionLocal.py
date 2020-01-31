@@ -15,7 +15,7 @@ from std_msgs.msg import String
 class RecognitionLocal(Node):
 
     def __init__(self):
-        super().__init__('objectRecognitionLocal', namespace='objectRecognition')
+        super().__init__('objectrecognition_local', namespace='objectrecognition')
         
         self.publisher_ = self.create_publisher(String, 'detections', 10)
         

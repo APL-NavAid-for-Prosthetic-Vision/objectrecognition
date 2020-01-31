@@ -18,21 +18,21 @@ boost::python::dict detect(PyObject *imgObj)
   PyBuffer_Release(&view);
 
   boost::python::dict detections_dict;
-  emxArray_char_T *detections;
-  char *curr_detections;
-  emxInitArray_char_T(&detections, 2);
+  static struct0_T detections;
+  emxInit_struct0_T(&detections);
 
   // Run MATLAB generated code
-  matlabObjectRecognition(img, detections);
+  matlabObjectRecognition(img, &detections);
+
+  char *curr_detections = new char[detections.json->allocatedSize];
+  memcpy(curr_detections, detections.json->data, detections.json->allocatedSize);
+  memcpy(img, detections.img, IMG_SIZE);
+
+  emxDestroy_struct0_T(detections);
+
   free(img);
-
-  curr_detections = new char[detections->allocatedSize];
-  memcpy(curr_detections, detections->data, detections->allocatedSize);
-
-  emxDestroyArray_char_T(detections);
-
-  detections_dict[std::string("img")] = curr_detections;
-  detections_dict[std::string("json")] = curr_detections;
+  //detections_dict[std::string("img")] = img;
+  detections_dict[std::string("json")] = (const char*) curr_detections;
   
   return detections_dict;
 }
