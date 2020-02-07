@@ -1,0 +1,3 @@
+[submodule "src/cocoapi"]
+	path = src/cocoapi
+	url = https://gitlab.jhuapl.edu/mukhern1/cocoapi.git
