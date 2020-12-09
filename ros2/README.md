@@ -1,6 +1,6 @@
-# ROS2 package for NIH SLAM R01 object recognition
+# ROS2 package
 
-This package contains nodes and related tools for performing object recognition as part of the NIH R01 SLAM effort.
+This package contains ROS2 nodes and tools for detecting objects.
 
 ## Dependencies
 
