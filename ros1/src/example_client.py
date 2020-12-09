@@ -14,6 +14,9 @@ def segmentation_client(image_path):
         segsrv = rospy.ServiceProxy(SERVICE_NAME, SegmentImage)
         response = segsrv(bridge.cv2_to_imgmsg(cv2.imread(image_path), encoding='passthrough'))
         print('Received response')
+        # Uncomment to save the output
+        #output_img = bridge.imgmsg_to_cv2(response.output)
+        #cv2.imwrite('tmp.png', output_img)
     except rospy.ServiceException as e:
         print(f'Service call failed: {e}')
         
