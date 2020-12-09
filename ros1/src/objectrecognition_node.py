@@ -15,7 +15,7 @@ from sensor_msgs.msg import Image
 from sensor_msgs.msg import CameraInfo
 from std_msgs.msg import Header
 
-from IPython.core.debugger import set_trace
+#from IPython.core.debugger import set_trace
 
 #parameters
 NODE_NAME = 'objectrecognition'

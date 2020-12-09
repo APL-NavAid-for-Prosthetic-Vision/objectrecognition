@@ -1,5 +1,11 @@
 # ROS1 package
 
+## Dependencies
+
+See [requirements.txt](requirements.txt). Essentially just PyTorch, Torchvision, and Albumentations. OpenCV should already be installed through ROS, although when you `pip install -U albumentations` it may update the version of OpenCV.
+
+Also note that ths current version of this node uses the [DeepLabV3-ResNet101](https://pytorch.org/hub/pytorch_vision_deeplabv3_resnet101/) model from PyTorch Hub. If your Jetson has internet connectivity, it should automatically download the necessary files/weights. If not, you may need to download the files from an internet-connected machine and then manually copy them over. These files should be located in `~/.cache/torch`.
+
 ## Installation instructions
 
 ```bash
