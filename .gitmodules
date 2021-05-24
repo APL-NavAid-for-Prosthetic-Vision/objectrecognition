@@ -1,3 +1,0 @@
-[submodule "src/cocoapi"]
-	path = ros2/src/cocoapi
-	url = https://gitlab.jhuapl.edu/mukhern1/cocoapi.git

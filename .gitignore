@@ -1,2 +1,4 @@
 src/codegen
 **/*.elf
+*.pth
+__pycache__

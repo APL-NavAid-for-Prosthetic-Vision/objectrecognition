@@ -1,0 +1,8 @@
+# Request
+sensor_msgs/Image image
+sensor_msgs/Image depth
+sensor_msgs/CameraInfo cameraInfo
+nav_msgs/Odometry odom
+---
+# Response
+sensor_msgs/Image output
