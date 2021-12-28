@@ -218,13 +218,13 @@ class InteriorSceneSegmentation(ADE150_Labels):
 
         INFUTURE: add depth information (once updates have been made on ROS side; see email Mar. 29)
         """
-        H, W, C = img_cpu.shape
-        segSize = (H, W)
-
         # CPU -> GPU
         img_cpu = self._preprocess_image(img_cpu)
         img_cpu = img_cpu.unsqueeze(0)  # add batch dimension
         img = img_cpu.cuda(non_blocking=True)
+
+        N, C, H, W = img.shape
+        segSize = (H, W)
 
         # forward pass
         out = self.predict_gpu(img, segSize=segSize, num_mc=num_mc)
@@ -274,6 +274,7 @@ def _demo_one_image(weights_dir, image_path, output_path, num_MC):
     print('--- SINGLE IMAGE DEMO ---')
     img = cv2.imread(image_path)
     img_rows = img.shape[0]
+    img_cols = img.shape[1]
 
     iss = InteriorSceneSegmentation(weights_dir, img_rows=img_rows)
     print('input image: %d x %d \nSeg. input:  %d x W' % (img.shape[0], img.shape[1], iss.img_rows))
@@ -283,9 +284,20 @@ def _demo_one_image(weights_dir, image_path, output_path, num_MC):
         result = iss.predict(img, num_mc=num_MC)
         elapsed = time.time() - tic
         print('runtime: %0.2g (#MC=%d, result: %dx%d)' % (elapsed, num_MC, result['y_hat'].shape[0], result['y_hat'].shape[1]))
-
     cv2.imwrite(output_path, result['y_hat'])
     np.savez('iss', x=img, y_hat=result['y_hat'], pe=result['pe'], mi=result['mi'], allow_pickle=True)
+
+    # Try again with smaller image
+    half_size_WH = (int(img_cols/2), int(img_rows/2))   # cv2 wants (width,height)
+    img_resized = cv2.resize(img, dsize=half_size_WH, interpolation=cv2.INTER_CUBIC)
+    iss = InteriorSceneSegmentation(weights_dir, img_rows=int(img_rows/2))
+    print('input image: %d x %d \nSeg. input:  %d x W' % (img_resized.shape[0], img_resized.shape[1], iss.img_rows))
+    for ii in range(5):
+        # first invocation may be slower so run a few times to get a decent timing estimate
+        tic = time.time()
+        result = iss.predict(img_resized, num_mc=num_MC)
+        elapsed = time.time() - tic
+        print('runtime: %0.2g (#MC=%d, result: %dx%d)' % (elapsed, num_MC, result['y_hat'].shape[0], result['y_hat'].shape[1]))
 
 
 def _demo_one_video(weights_dir, video_path, output_path, num_MC):
@@ -410,7 +422,8 @@ def _demo_one_dataset(datset_name, img_dir, label_dir, n_max, ckpt_dir='../ckpt'
     #--------------------------------------------------
     # process images
     for idx, batch in enumerate(loader):
-        result = model.predict(batch['image'], segSize=batch['segSize'], num_mc=5)
+        image = batch['image'].cuda()
+        result = model.predict_gpu(image, segSize=image.shape[-2:], num_mc=1)
 
         x_rgb = batch['image'].squeeze(0).cpu().numpy()
         img_gray_ish = x_rgb[0] * 0.2989 + x_rgb[1] * 0.5870 + x_rgb[2] * 0.1140
@@ -422,9 +435,9 @@ def _demo_one_dataset(datset_name, img_dir, label_dir, n_max, ckpt_dir='../ckpt'
             result['y'] = remap_Matterport3DLayout_to_ADE150(result['y'])
 
         # only save images that are likely to be indoor scenes
-        n_wall = np.sum(result['y'] == model.NAME_TO_Y[Names.WALL])
-        n_ceiling = np.sum(result['y'] == model.NAME_TO_Y[Names.CEILING])
-        n_floor = np.sum(result['y'] == model.NAME_TO_Y[Names.FLOOR])
+        n_wall = np.sum(result['y'] == model.NAME_TO_Y['wall'])
+        n_ceiling = np.sum(result['y'] == model.NAME_TO_Y['ceiling'])
+        n_floor = np.sum(result['y'] == model.NAME_TO_Y['floor'])
         if (200 < n_wall) or (200 < n_ceiling) or (200 < n_floor):
             all_results.append(result)
             print('+', end='',flush=True)
