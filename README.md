@@ -1,31 +1,43 @@
 # ROS1 package
 
+Package was written in Python3
+
 ## Dependencies
 
-See [requirements.txt](requirements.txt). Essentially the usual suspects (PyTorch, Torchvision, opencv etc.).  It is probably best to install everything (including ROS) as a conda package.  For complete instructions, see the [Confluence configuration page](https://confluence.xrcs.jhuapl.edu/confluence/pages/viewpage.action?pageId=78218399)
+```bash
+# libraries required for this software pipeline
+torch         # PyTorch v1.8.0
+torchvision   # torchvision 0.9.0
+
+# installation varies from architecture.
+# x_86 platform : https://pytorch.org/
+
+# Jetson Arm64
+#  PyTorch v1.8.0:
+# JetPack 4.4 (L4T R32.4.3) / JetPack 4.4.1 (L4T R32.4.4) / JetPack 4.5 (L4T R32.5.0) / JetPack 4.5.1 (L4T R32.5.1) / JetPack 4.6 (L4T R32.6.1)
 
 
-## Installation & Quick Start
+```
+
+Detailed Documentation:  
+ For complete instructions, see the [Confluence configuration page](https://confluence.xrcs.jhuapl.edu/confluence/pages/viewpage.action?pageId=78218399)
+
+
+### Training Models 
+
+The trained model (weights) can be downloaded from the following link:  
+https://confluence.xrcs.jhuapl.edu/confluence/display/SLAMR01/Inference+Released+Weights  
+
+
+## Quick Testing  
 
 ```bash
-# Note: if you are using conda environments to manage packages then be
-#       sure to initialize each window/session as follows:
-conda activate <conda_env> 
+
 #
-#------------------------------
-# Create the ROS workspace
-#------------------------------
-mkdir -p <catkin_ws>/src/objectrecognition
-# Next line assumes you are running from within this directory!
-cp -R ./* <catkin_ws>/src/objectrecognition
+# Note: if you are running stand-alone, you need to copy the CNN weights.
+#        For actual deployment use Package Instruction bellow.
 #
-# Note: if you are running stand-alone, you need to copy the CNN
-#       weights as shown below.  For actual deployment, Nico 
-#       has incoporated the weights path as a ROS parameter and
-#       weights should be placed in TBD directory instead.
-#
-cd <catkin_ws>/src/objectrecognition/ckpt
-./get_weights.sh
+
 # 
 cd <catkin_ws>
 catkin_make
@@ -47,10 +59,13 @@ source ./devel/setup.bash
 rosrun objectrecognition example_client.py src/objectrecognition/example_data/ADE_val_00000035.jpg result.png
 ```
 
-## objectrecognition_node.py
+### objectrecognition_node.py
 
 When run, this node advertises a service under `objectrecognition/segmentation` that will run an image through a segmentation model.
 
-## example_client.py
+### example_client.py
 
 This client requires an image path as input, reads the corresponding image and submits it to the `objectrecognition/segmentation` service.  Optionally this client can also save the resulting segmentation to disk.
+
+## ROS Instructions
+
