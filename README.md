@@ -1,21 +1,56 @@
 # ROS1 package
 
-Package was written in Python3
+Package was written in Python3.8
 
 ## Dependencies
 
 ```bash
 # libraries required for this software pipeline
-torch         # PyTorch v1.8.0
-torchvision   # torchvision 0.9.0
+torch         # PyTorch v1.12.0
+torchvision   # torchvision 0.13.0
 
 # installation varies from architecture.
 # x_86 platform : https://pytorch.org/
 
 # Jetson Arm64
-#  PyTorch v1.8.0:
-# JetPack 4.4 (L4T R32.4.3) / JetPack 4.4.1 (L4T R32.4.4) / JetPack 4.5 (L4T R32.5.0) / JetPack 4.5.1 (L4T R32.5.1) / JetPack 4.6 (L4T R32.6.1)
+#  PyTorch v1.12.0 
+# JetPack 5.0 (L4T R34.1.0) / JetPack 5.0.1 (L4T R34.1.1) / JetPack 5.0.2 (L4T R35.1.0) - Python 3.8
+# for instruction from nvidia forum : https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048
+# Download wheel file from nvidia forum
+sudo apt-get install python3-pip libopenblas-base libopenmpi-dev libomp-dev
+python3 -m pip install Cython
+python3 -m pip install numpy
+# assuming the downloaded file is its current directory.
+python3 -m pip install torch-1.12.0a0+2c916ef.nv22.3-cp38-cp38-linux_aarch64.whl
 
+# torchvision v0.13.0
+# built from source 
+sudo apt-get install libjpeg-dev zlib1g-dev libpython3-dev libavcodec-dev libavformat-dev libswscale-dev
+# replace <version> with actual version: v0.13.0
+git clone --branch <version> https://github.com/pytorch/vision torchvision
+cd torchvision
+export BUILD_VERSION=0.x.0  # where 0.x.0 is the torchvision version
+python3 setup.py install --user
+
+
+# -----------------------------------------------
+# Verify it has been installed correctly
+#  test from user's base directory ~/
+
+$ python3
+>>> import torch
+>>> print(torch.__version__)
+>>> print('CUDA available: ' + str(torch.cuda.is_available()))
+>>> print('cuDNN version: ' + str(torch.backends.cudnn.version()))
+>>> a = torch.cuda.FloatTensor(2).zero_()
+>>> print('Tensor a = ' + str(a))
+>>> b = torch.randn(2).cuda()
+>>> print('Tensor b = ' + str(b))
+>>> c = a + b
+>>> print('Tensor c = ' + str(c))
+
+>>> import torchvision
+>>> print(torchvision.__version__)
 
 ```
 
@@ -28,19 +63,20 @@ Detailed Documentation:
 The trained model (weights) can be downloaded from the following link:  
 https://confluence.xrcs.jhuapl.edu/confluence/display/SLAMR01/Inference+Released+Weights  
 
+## ROS Installation 
+
+```bash
+# 
+cd <catkin_ws>
+catkin build objectrecognition
+
+```
 
 ## Quick Testing  
 
 ```bash
 
-#
-# Note: if you are running stand-alone, you need to copy the CNN weights.
-#        For actual deployment use Package Instruction bellow.
-#
-
-# 
-cd <catkin_ws>
-catkin_make
+# weights need to be place in the ckpt folder for the following test
 
 #------------------------------
 # Run demo
@@ -67,5 +103,4 @@ When run, this node advertises a service under `objectrecognition/segmentation` 
 
 This client requires an image path as input, reads the corresponding image and submits it to the `objectrecognition/segmentation` service.  Optionally this client can also save the resulting segmentation to disk.
 
-## ROS Instructions
 
