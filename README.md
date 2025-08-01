@@ -1,3 +1,6 @@
+Johns Hopkins University Applied Physics Laboratory
+©2025 The Johns Hopkins University Applied Physics Laboratory LLC
+
 # ROS1 package
 
 Package was written in Python3.8
@@ -103,4 +106,6 @@ When run, this node advertises a service under `objectrecognition/segmentation` 
 
 This client requires an image path as input, reads the corresponding image and submits it to the `objectrecognition/segmentation` service.  Optionally this client can also save the resulting segmentation to disk.
 
+# Acknowledgements
 
+Research reported in this publication was supported by the National Eye Institute of the National Institutes of Health under Award Number R01EY029741. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.
