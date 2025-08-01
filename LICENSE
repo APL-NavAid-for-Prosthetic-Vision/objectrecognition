@@ -26,3 +26,9 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Portions of the code are Copyright (c) MIT CSAIL for mit-semseg code acquired 
+from https://pypi.org/project/mit-semseg/#files and included herein at path 
+src/mit_semseg. This code is also distributed under the BSD license as specified
+by the homepage for the code's download at the link above.
