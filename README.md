@@ -1,6 +1,8 @@
 Johns Hopkins University Applied Physics Laboratory
 ©2025 The Johns Hopkins University Applied Physics Laboratory LLC
 
+Portions of the code are Copyright (c) MIT CSAIL (for mit-semseg code acquired from https://pypi.org/project/mit-semseg/#files and included herein at path src/mit_semseg).
+
 # ROS1 package
 
 Package was written in Python3.8
