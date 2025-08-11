@@ -32,3 +32,10 @@ Portions of the code are Copyright (c) MIT CSAIL for mit-semseg code acquired
 from https://pypi.org/project/mit-semseg/#files and included herein at path 
 src/mit_semseg. This code is also distributed under the BSD license as specified
 by the homepage for the code's download at the link above.
+
+
+Acknowledgement: development of this software was supported by the National 
+Eye Institute of the National Institutes of Health under Award Number 
+R01EY029741. The content is solely the responsibility of the authors and 
+does not necessarily represent the official views of the National Institutes 
+of Health.
